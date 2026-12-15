@@ -1,0 +1,12 @@
+# Demonstration database (recreated and re-seeded automatically)
+data/*.db
+
+# Python and notebook clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Never commit secrets
+.streamlit/secrets.toml

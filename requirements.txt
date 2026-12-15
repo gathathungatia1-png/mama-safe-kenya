@@ -1,0 +1,9 @@
+# Packages for the Streamlit app (streamlit_app.py).
+streamlit>=1.68
+pandas>=2.2
+numpy>=2.0
+joblib
+# Pinned to the version that trained Outputs/mama_safe_tuned_pipeline.joblib
+# (see "versions" in Outputs/mama_safe_model_config.json). If you retrain the model
+# with another version, change this line to match. The app warns if they differ.
+scikit-learn==1.10.0
