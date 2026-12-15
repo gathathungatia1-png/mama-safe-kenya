@@ -1,0 +1,2 @@
+selected_model,test_accuracy,test_macro_f1,test_balanced_accuracy,training_rows,test_rows
+Random Forest,0.5604395604395604,0.5368253968253968,0.5152342774914468,361,91

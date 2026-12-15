@@ -1,0 +1,4 @@
+policy,rows,low risk,mid risk,high risk,macro_f1,balanced_accuracy,high_risk_recall,accuracy
+keep,452,234,106,112,0.593,0.597,0.735,0.655
+drop,381,204,76,101,0.686,0.686,0.844,0.771
+higher,416,204,100,112,0.622,0.627,0.791,0.679

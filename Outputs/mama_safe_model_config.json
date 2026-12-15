@@ -1,0 +1,116 @@
+{
+  "project": "MAMA-SAFE Kenya",
+  "status": "Educational research prototype. Not clinically validated. Not for clinical use.",
+  "model_file": "mama_safe_tuned_pipeline.joblib",
+  "model_name": "Random Forest",
+  "model_params": {
+    "n_estimators": 400,
+    "min_samples_leaf": 8,
+    "max_features": "sqrt",
+    "max_depth": 6,
+    "class_weight": "balanced_subsample"
+  },
+  "features": [
+    "Age",
+    "SystolicBP",
+    "DiastolicBP",
+    "BS",
+    "BodyTemp",
+    "HeartRate"
+  ],
+  "units": {
+    "Age": "years",
+    "SystolicBP": "mmHg",
+    "DiastolicBP": "mmHg",
+    "BS": "mmol/L",
+    "BodyTemp": "°F",
+    "HeartRate": "bpm"
+  },
+  "hard_limits": {
+    "Age": [
+      10,
+      70
+    ],
+    "SystolicBP": [
+      60,
+      250
+    ],
+    "DiastolicBP": [
+      30,
+      150
+    ],
+    "BS": [
+      1.0,
+      40.0
+    ],
+    "BodyTemp": [
+      90.0,
+      110.0
+    ],
+    "HeartRate": [
+      30,
+      220
+    ]
+  },
+  "review_ranges": {
+    "Age": [
+      15,
+      50
+    ]
+  },
+  "class_order": [
+    "low risk",
+    "mid risk",
+    "high risk"
+  ],
+  "high_risk_label": "high risk",
+  "alert_threshold": 0.32,
+  "alert_rule": "Alert if predicted class is 'high risk' OR P(high risk) >= alert_threshold",
+  "alert_target_recall": 0.9,
+  "conflict_policy": "higher",
+  "data": {
+    "source": "UCI Maternal Health Risk dataset (Bangladesh), CC BY 4.0",
+    "raw_rows": 1014,
+    "rows_after_exact_dedup": 452,
+    "conflicting_measurement_sets": 35,
+    "rows_used": 416,
+    "train_rows": 332,
+    "test_rows": 84
+  },
+  "cv_results": {
+    "macro_f1": 0.6876,
+    "macro_f1_std": 0.0614,
+    "balanced_accuracy": 0.6934,
+    "high_risk_recall": 0.8767,
+    "accuracy": 0.7281
+  },
+  "test_results": {
+    "test_accuracy": 0.619,
+    "test_macro_f1": 0.5752,
+    "test_balanced_accuracy": 0.5758,
+    "test_high_recall_plain": 0.6957,
+    "test_high_recall_alert": 0.7391,
+    "test_alert_precision": 0.6538
+  },
+  "repeated_holdout_100_splits": {
+    "macro_f1_mean": 0.6581,
+    "macro_f1_std": 0.0489,
+    "high_recall_plain_mean": 0.8396,
+    "high_recall_plain_std": 0.0793,
+    "high_recall_alert_mean": 0.8639,
+    "high_recall_alert_std": 0.0679
+  },
+  "permutation_importance": {
+    "DiastolicBP": 0.0025,
+    "Age": 0.0032,
+    "HeartRate": 0.0051,
+    "BodyTemp": 0.0179,
+    "BS": 0.0504,
+    "SystolicBP": 0.1247
+  },
+  "versions": {
+    "scikit-learn": "1.10.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  }
+}
